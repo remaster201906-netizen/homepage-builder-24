@@ -1190,6 +1190,7 @@ html.rv [data-rv].on{opacity:1;transform:none}
 .fab{position:fixed;right:18px;bottom:18px;z-index:80;display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;background:var(--ac);color:var(--acfg);font-weight:800;font-size:14px;box-shadow:0 14px 40px -10px rgba(0,0,0,.42);transition:transform .25s}
 .fab:hover{transform:translateY(-2px)}
 .fab svg{width:17px;height:17px}
+@media(min-width:901px){.fab{display:none}}
 /* nav */
 .ann{font-size:12.5px;line-height:1.4;position:relative;z-index:60}
 .ann-in{width:min(var(--maxw),100% - 32px);margin:0 auto;padding:9px 0;display:flex;justify-content:center;text-align:center}

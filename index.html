@@ -37,6 +37,7 @@
       </section>
 
       <section class="tabpane" id="tab-media">
+        <label class="toggle hot"><input type="checkbox" id="autoStylePack" checked><span><b>스타일 맞춤 사진 자동 전환</b><small>스타일을 바꾸면 그 레퍼런스에 가장 어울리는 기본 이미지 팩·무드로 자동 전환합니다. 직접 올린 사진이나 고른 업종 프리셋 사진은 그대로 두고, 톤·스크림·크롭만 자동 적용합니다.</small></span></label>
         <div class="sec-h">업종별 기본 이미지 팩 <span id="packNow" style="color:var(--ac)"></span></div>
         <p class="hint" style="margin:0 0 8px">업종 유형을 고르면 그 업종에 맞춰 새로 생성한 히어로·갤러리 사진이 자동으로 적용됩니다. 회사 글이 바뀌면 알맞은 유형을 자동으로 감지합니다.</p>
         <div class="packs" id="packs"></div>
@@ -97,6 +98,7 @@
     <div class="bar">
       <div class="title"><b id="barTitle">—</b><small id="barSub"></small></div>
       <div class="bar-r">
+        <label class="bar-tg on" title="스타일을 바꿀 때 그 레퍼런스에 어울리는 기본 사진으로 자동 전환합니다. 직접 올린 사진·고른 업종 프리셋 사진은 유지합니다."><input type="checkbox" id="autoStylePackBar" checked><span>스타일 맞춤 사진</span></label>
         <div class="seg" id="devSeg">
           <button type="button" data-dev="pc" class="on">PC</button>
           <button type="button" data-dev="tab">태블릿</button>

@@ -233,6 +233,18 @@
       grade: (opts.grading !== false && style.grade) ? style.grade : '',
       dark: lum(c.bg) < 0.4, style: style
     };
+    // 사진 아트 디렉션 — 스타일별 색보정·스크림·초점을 CSS 변수로 내보낸다 (모든 사진 슬롯 공용)
+    var ai = style.img || {};
+    var grading = opts.grading !== false;
+    T.img = {
+      fx: grading ? (ai.fx || style.grade || '') : '',
+      scrim: grading ? (ai.scrim || 'none') : 'none',
+      blend: grading ? (ai.blend || 'normal') : 'normal',
+      pos: ai.pos || '50% 50%',
+      // Studio Freight 콜라주 타일처럼 슬롯별 추가 보정이 있는 히어로용(보정 OFF면 빈 값 → 원본)
+      alt: grading ? ['saturate(1.06)', 'grayscale(1) contrast(1.12)', 'sepia(.24) saturate(1.18)', 'saturate(.82) contrast(1.06)'] : ['', '', '', '']
+    };
+    T.grade = T.img.fx;
     var r0 = style.rad == null ? 10 : style.rad;
     T.rad2 = r0 >= 100 ? 22 : (r0 === 0 ? 0 : Math.min(28, Math.round(r0 * 1.6)));
     return T;
@@ -1156,7 +1168,7 @@ details[open]>summary i::after{transform:translate(-50%,-50%) scaleY(0)}
 :root{--bg:${c.bg};--bg2:${c.bg2 || c.bg};--card:${c.card || c.bg2 || c.bg};--fg:${c.fg};--mut:${c.mut};--line:${c.line};
 --ac:${T.ac};--acfg:${T.acfg};--ac2:${T.ac2};--ac3:${T.ac3};--rad:${T.rad}px;--rad2:${T.rad2}px;
 --font:${T.font};--head:${T.head};--mono:${MONO};--w1:${T.w1};--w2:${T.w2};--track:${T.track};--up:${T.up};
---sp:${T.sp}px;--maxw:${T.maxw}px;--h2s:${T.h2s};--img-fx:${T.grade || 'none'};}
+--sp:${T.sp}px;--maxw:${T.maxw}px;--h2s:${T.h2s};--img-fx:${T.img.fx};--img-scrim:${T.img.scrim};--img-blend:${T.img.blend};--img-pos:${T.img.pos};--img-alt0:${T.img.alt[0]};--img-alt1:${T.img.alt[1]};--img-alt2:${T.img.alt[2]};--img-alt3:${T.img.alt[3]};}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--fg);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px;word-break:keep-all}
@@ -1184,7 +1196,14 @@ h1,h2,h3,h4{font-family:var(--head);font-weight:var(--w2);letter-spacing:var(--t
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--fg);background:color-mix(in srgb,var(--fg) 4%,transparent);white-space:nowrap}
 .noimg{background:linear-gradient(135deg,var(--card) 0%,color-mix(in srgb,var(--ac) 55%,var(--card)) 160%);position:relative;overflow:hidden}
-.gd{filter:var(--img-fx)}
+.gd{filter:var(--img-fx);object-position:var(--img-pos)}
+/* 사진 아트 디렉션 오버레이 — 히어로를 뺀 모든 사진 슬롯(소개·쇼케이스·작품 갤러리·아카이브)에 스크림/틴트를 자동 적용 */
+.abb-ph,.svb-ph,.wkp-im,.wka-th{position:relative}
+.ab-m::after,.abb-ph::after,.sv-show-m::after,.wk-grid figure::after,.wk-mas figure::after,.wk-film figure::after,.wks::after,.wkc::after,.wksl::after,.wkp-im::after,.wka-th::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--img-scrim);mix-blend-mode:var(--img-blend);z-index:1}
+.svb-ph::after{content:"";position:absolute;left:0;right:0;bottom:0;aspect-ratio:16/8.5;border-radius:var(--rad);pointer-events:none;background:var(--img-scrim);mix-blend-mode:var(--img-blend);z-index:1}
+.wk-film figure::after{inset:0 0 auto 0;aspect-ratio:16/10.5}
+.ab-m figcaption,.sv-show-m figcaption,.wk-grid figcaption,.wkc figcaption,.wk-mas figcaption,.wks figcaption,.wksl figcaption{z-index:2}
+.wk-film figcaption{position:relative;z-index:2}
 html.rv [data-rv]{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*65ms)}
 html.rv [data-rv].on{opacity:1;transform:none}
 .fab{position:fixed;right:18px;bottom:18px;z-index:80;display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;background:var(--ac);color:var(--acfg);font-weight:800;font-size:14px;box-shadow:0 14px 40px -10px rgba(0,0,0,.42);transition:transform .25s}

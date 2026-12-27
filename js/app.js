@@ -37,7 +37,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   var esc = S.esc;
-  var LS_KEY = 'sitebuilder_upgraded_v1';
+  var LS_KEY = 'sitebuilder_upgraded_v2';
+  var LS_OLD = 'sitebuilder_upgraded_v1';
 
   var state = {
     presetId: PRE[0] ? PRE[0].id : '',
@@ -45,6 +46,8 @@
     style: PRE[0] ? (PRE[0].suggest || 1) : 1,
     packId: '',
     autoPack: true,
+    autoStylePack: true,
+    packPinned: false,
     brandAccent: false,
     grading: true,
     device: 'pc',
@@ -230,14 +233,17 @@
     var flow = ['<span>히어로 · ' + esc(st.hero) + '</span>'];
     st.recipe.forEach(function (it) { var lb = (VLABEL[it[0]] || {})[it[1]] || it[1]; flow.push('<span>' + esc(lb) + '</span>'); });
     $('selInfo').innerHTML = '<h3>' + state.style + '. ' + esc(st.ref) + ' — ' + esc(st.label) + '</h3><div class="flow">' + flow.join('') + '</div>' +
-      '<p>이 스타일만의 섹션 순서·레이아웃·타이포·모션·사진 톤이 적용됩니다. 데이터가 비면 해당 칩은 자동으로 빠집니다.</p>';
+      '<p>이 스타일만의 섹션 순서·레이아웃·타이포·모션·사진 톤이 적용됩니다. 데이터가 비면 해당 칩은 자동으로 빠집니다.' +
+      (packOf(st.pack) ? ' <b style="color:var(--ac)">스타일 맞춤 기본 사진: 「' + esc(packOf(st.pack).label) + '」</b> — 스타일을 바꾸면 색보정·스크림·크롭·오버레이가 모든 사진에 자동 적용됩니다.' : '') + '</p>';
   }
   function setStyle(n) {
     state.style = +n;
+    var autoPk = maybeAutoStylePack();
     renderStyleCards();
     renderBar();
     renderPreview(true);
     save();
+    if (autoPk) toast('스타일 ' + String(state.style).padStart(2, '0') + ' ' + S.styles[state.style].ref + ' — 「' + packOf(autoPk).label + '」 기본 사진으로 자동 전환');
   }
 
   /* ---------------------------------------------------------------- form */
@@ -264,13 +270,14 @@
       return '<button type="button" data-preset="' + esc(p.id) + '" class="' + (state.presetId === p.id ? 'on' : '') + '">' + esc(p.label) + '<small>' + esc(p.hint || '') + '</small></button>';
     }).join('');
   }
-  function loadPreset(id, withStyle) {
+  function loadPreset(id, withStyle, pinned) {
     var p = PRE.filter(function (x) { return x.id === id; })[0]; if (!p) return;
     state.presetId = p.id; state.profile = clone(p.profile);
     state.packId = p.pack || ensure(state.profile).assets.image_pack || detectPack(state.profile);
+    state.packPinned = !!pinned;
     if (withStyle && p.suggest) state.style = p.suggest;
     renderPresets(); syncForm(); renderMedia(); renderPacks(); renderStyleCards(); renderBar(); renderPreview(true); syncJSON(true);
-    toast(p.label + ' 프리셋을 채웠습니다');
+    toast(p.label + ' 프리셋을 채웠습니다' + (pinned ? ' — 이 프리셋 사진은 스타일을 바꿔도 유지됩니다' : ''));
   }
 
   /* ---------------------------------------------------------------- image packs */
@@ -283,10 +290,10 @@
   }
   function applyPack(id, opts) {
     opts = opts || {};
-    var pk = packOf(id); if (!pk) return;
+    var pk = packOf(id); if (!pk) return false;
     var a = ensure(state.profile).assets;
     if (!opts.silent && !imagesAreDefault()) {
-      if (!confirm('현재 사진을 「' + pk.label + '」 기본 이미지 팩으로 바꿀까요?\n직접 올린 사진은 사라집니다. (갤러리도 함께 바뀝니다)')) return;
+      if (!confirm('현재 사진을 「' + pk.label + '」 기본 이미지 팩으로 바꿀까요?\n직접 올린 사진은 사라집니다. (갤러리도 함께 바뀝니다)')) return false;
     }
     a.hero_image_path = pk.hero;
     a.gallery = pk.gallery.map(function (g) { return { path: g.path, caption: g.caption, region: '', is_ai_reference: true }; });
@@ -294,6 +301,24 @@
     state.packId = pk.id;
     renderMedia(); renderPacks(); renderPreview(true); syncJSON(true);
     if (!opts.silent) toast('「' + pk.label + '」 기본 이미지 팩을 적용했습니다');
+    return true;
+  }
+
+  /* 스타일 → 가장 어울리는 기본 이미지 팩 */
+  function stylePack(n) {
+    var st = S.styles[n];
+    return (st && st.pack && packOf(st.pack)) ? st.pack : '';
+  }
+  /* 기본(샘플) 상태 = 직접 올린 사진이 없고, 업종 프리셋/팩을 직접 고정하지 않은 상태.
+     이때만 스타일 전환 시 어울리는 기본 사진 팩으로 자동 전환한다. */
+  function maybeAutoStylePack() {
+    if (!state.autoStylePack) return '';
+    if (!imagesAreDefault()) return '';   // 직접 업로드한 회사 사진 보호
+    if (state.packPinned) return '';      // 직접 고른 업종 프리셋·이미지 팩 보호
+    var target = stylePack(state.style);
+    if (!target || target === state.packId) return '';
+    applyPack(target, { silent: true, auto: true });
+    return target;
   }
   function renderPacks() {
     var a = ensure(state.profile).assets || {};
@@ -358,6 +383,27 @@
     $('accentHex').value = ac;
     $('brandOn').checked = state.brandAccent;
     $('gradeOn').checked = state.grading;
+    syncAutoStyleUI();
+  }
+  function syncAutoStyleUI() {
+    ['autoStylePack', 'autoStylePackBar'].forEach(function (id) {
+      var el = $(id); if (!el) return;
+      el.checked = state.autoStylePack;
+      if (id === 'autoStylePackBar') {
+        var lab = el.closest('.bar-tg'); if (lab) lab.classList.toggle('on', state.autoStylePack);
+      }
+    });
+  }
+  function setAutoStylePack(v) {
+    state.autoStylePack = !!v;
+    syncAutoStyleUI();
+    save();
+    if (state.autoStylePack) {
+      var autoPk = maybeAutoStylePack();
+      toast(autoPk ? '스타일 맞춤 사진 자동 전환 ON — 「' + packOf(autoPk).label + '」 사진으로 전환' : '스타일 맞춤 사진 자동 전환 ON — 스타일을 바꾸면 어울리는 기본 사진으로 전환됩니다');
+    } else {
+      toast('스타일 맞춤 사진 자동 전환 OFF — 스타일을 바꿔도 사진은 그대로 유지됩니다');
+    }
   }
   function addGalleryFiles(files) {
     var a = ensure(state.profile).assets;
@@ -439,24 +485,27 @@
   }
   function save() {
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify({ presetId: state.presetId, profile: state.profile, style: state.style, packId: state.packId, autoPack: state.autoPack, brandAccent: state.brandAccent, grading: state.grading }));
+      localStorage.setItem(LS_KEY, JSON.stringify({ v: 2, presetId: state.presetId, profile: state.profile, style: state.style, packId: state.packId, autoPack: state.autoPack, autoStylePack: state.autoStylePack, packPinned: state.packPinned, brandAccent: state.brandAccent, grading: state.grading }));
     } catch (e) {
       try {
         var slim = clone(state.profile); slim.assets = slim.assets || {};
         if (isData(slim.assets.hero_image_path)) slim.assets.hero_image_path = '';
         if (isData(slim.assets.logo_path)) slim.assets.logo_path = '';
         slim.assets.gallery = [];
-        localStorage.setItem(LS_KEY, JSON.stringify({ presetId: state.presetId, profile: slim, style: state.style, packId: state.packId, autoPack: state.autoPack, brandAccent: state.brandAccent, grading: state.grading }));
+        localStorage.setItem(LS_KEY, JSON.stringify({ v: 2, presetId: state.presetId, profile: slim, style: state.style, packId: state.packId, autoPack: state.autoPack, autoStylePack: state.autoStylePack, packPinned: state.packPinned, brandAccent: state.brandAccent, grading: state.grading }));
       } catch (_) { }
     }
   }
   function loadState() {
     try {
-      var raw = localStorage.getItem(LS_KEY); if (!raw) return;
+      // v1로 저장된 구버전 상태도 읽어 v2로 이전한다 (새 자동 적응 옵션은 기본 ON)
+      var raw = localStorage.getItem(LS_KEY) || localStorage.getItem(LS_OLD); if (!raw) return;
       var s = JSON.parse(raw);
       if (s && s.profile && s.profile.meta) {
         state.profile = ensure(s.profile); state.style = s.style || 1; state.brandAccent = !!s.brandAccent; state.grading = s.grading !== false; state.presetId = s.presetId || '';
         state.autoPack = s.autoPack !== false; state.packId = s.packId || (s.profile.assets && s.profile.assets.image_pack) || '';
+        state.autoStylePack = s.autoStylePack !== false;
+        state.packPinned = s.packPinned === true;
       }
     } catch (e) { }
   }
@@ -503,7 +552,7 @@
     // presets
     $('presets').addEventListener('click', function (e) {
       var b = e.target.closest('[data-preset]'); if (!b) return;
-      loadPreset(b.getAttribute('data-preset'), true);
+      loadPreset(b.getAttribute('data-preset'), true, true);
     });
     // form inputs
     $('form').addEventListener('input', function (e) {
@@ -515,9 +564,13 @@
     // image packs
     $('packs').addEventListener('click', function (e) {
       var b = e.target.closest('[data-pack]'); if (!b) return;
-      applyPack(b.getAttribute('data-pack'));
+      if (applyPack(b.getAttribute('data-pack'))) { state.packPinned = true; save(); }
     });
     $('autoPack').addEventListener('change', function (e) { state.autoPack = e.target.checked; save(); if (state.autoPack) maybeAutoPack(); });
+    ['autoStylePack', 'autoStylePackBar'].forEach(function (id) {
+      var el = $(id); if (!el) return;
+      el.addEventListener('change', function (e) { setAutoStylePack(e.target.checked); });
+    });
     // clear all
     $('clearAll').addEventListener('click', function () {
       if (!confirm('회사 정보(글)를 모두 비울까요? 사진은 [사진·색] 탭에 남습니다.')) return;
@@ -618,10 +671,11 @@
     try {
       var q = new URLSearchParams(location.search);
       if (q.get('s')) state.style = Math.max(1, Math.min(24, +q.get('s') || 1));
-      if (q.get('preset')) { var p = PRE.filter(function (x) { return x.id === q.get('preset'); })[0]; if (p) { state.presetId = p.id; state.profile = clone(p.profile); state.packId = p.pack || ''; if (!q.get('s')) state.style = p.suggest || state.style; } }
+      if (q.get('preset')) { var p = PRE.filter(function (x) { return x.id === q.get('preset'); })[0]; if (p) { state.presetId = p.id; state.profile = clone(p.profile); state.packId = p.pack || ''; state.packPinned = true; if (!q.get('s')) state.style = p.suggest || state.style; } }
     } catch (e) { }
     if (!state.packId) state.packId = ensure(state.profile).assets.image_pack || detectPack(state.profile) || '';
     $('autoPack').checked = state.autoPack;
+    syncAutoStyleUI();
     renderCats(); renderPresets(); renderForm(); renderStyleCards(); renderMedia(); renderPacks(); renderBar();
     bind();
     renderPreview(true); syncJSON(true);

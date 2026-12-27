@@ -1,5 +1,5 @@
 /* =====================================================================
- *  SITEGEN Engine — 24 Reference Style Recipes + build()
+ *  SITEGEN Engine — 24 Reference Style Recipes + build()  (v2 · 구조 복원)
  *  각 스타일 = 팔레트·타입 스케일·히어로·섹션 순서/변형·사진 톤이 통째로 다른 "레시피"
  * ===================================================================== */
 (function () {
@@ -16,148 +16,148 @@
 
   S.styles = {
     1: {
-      ref: 'Linear', label: '다크 미니멀 · 제품 화면', cat: 'ai',
-      c: DARK, sig: '#5e6ad2', rad: 10, type: { f: 'sans', w1: 640, w2: 640, track: '-.035em' },
-      hero: 'darkui', sp: 108, h2s: 'clamp(28px,3.8vw,50px)', grade: 'contrast(1.06) saturate(.86) brightness(.94)',
-      recipe: [['trust', 'stats', 1], ['about', 'split'], ['services', 'bento', 1], ['works', 'grid'], ['process', 'rail', 1], ['faq', 'accordion'], ['cta', 'glow', 1], ['contact', 'columns'], ['footer', 'simple']]
+      ref: 'Linear', label: '다크 미니멀 · 제품 UI + 커맨드 팔레트', cat: 'ai',
+      c: DARK, sig: '#5e6ad2', rad: 8, type: { f: 'sans', w1: 600, w2: 600, track: '-.04em' },
+      hero: 'darkui', sp: 104, h2s: 'clamp(30px,4vw,54px)', grade: 'contrast(1.06) saturate(.86) brightness(.94)',
+      recipe: [['trust', 'logos', 0, 'sec-logos'], ['services', 'bento', 1], ['about', 'split'], ['metrics', 'stats'], ['works', 'grid'], ['process', 'rail'], ['faq', 'accordion'], ['cta', 'glow', 1], ['contact', 'columns'], ['footer', 'cols']]
     },
     2: {
-      ref: 'Stripe', label: '라이트 · 그라데이션 리본', cat: 'ai',
-      c: c(LIGHT, { bg2: '#f4f8fb', fg: '#0a2540', mut: '#425466', line: '#e3e8ee' }), sig: '#635bff', rad: 999, type: { f: 'sans', w1: 660, w2: 660, track: '-.035em' },
-      hero: 'ribbon', sp: 104, h2s: 'clamp(28px,3.8vw,50px)', grade: 'contrast(1.04) saturate(1.06)',
-      recipe: [['trust', 'stats'], ['about', 'editorial'], ['services', 'cards', 1], ['works', 'plates'], ['process', 'steps', 1], ['faq', 'twocol'], ['cta', 'split', 1], ['contact', 'columns'], ['footer', 'mega']]
+      ref: 'Stripe', label: '라이트 · 그라데이션 리본 + 로고 그리드', cat: 'ai',
+      c: c(LIGHT, { bg2: '#f6f9fc', fg: '#0a2540', mut: '#425466', line: '#e3e8ee' }), sig: '#635bff', rad: 999, type: { f: 'sans', w1: 700, w2: 700, track: '-.04em' },
+      hero: 'ribbon', sp: 104, h2s: 'clamp(30px,4.1vw,54px)', grade: 'contrast(1.04) saturate(1.06)',
+      recipe: [['about', 'editorial'], ['services', 'showcase'], ['trust', 'stats'], ['works', 'plates'], ['process', 'steps', 1], ['faq', 'twocol'], ['cta', 'split', 1], ['contact', 'columns'], ['footer', 'cols']]
     },
     3: {
-      ref: 'Raycast', label: '블랙 · 빛줄기 글로우', cat: 'ai',
-      c: c(DARK, { bg: '#050505', bg2: '#0b0b0c', card: '#111113', fg: '#f5f5f7', mut: '#8e8e93' }), sig: '#ff3b3b', rad: 12, type: { f: 'sans', w1: 780, w2: 780, track: '-.04em' },
-      hero: 'glow', sp: 104, h2s: 'clamp(28px,3.8vw,48px)', grade: 'contrast(1.12) saturate(.82) brightness(.92)',
-      recipe: [['trust', 'cards'], ['about', 'statement', 1], ['services', 'tabs'], ['works', 'grid', 1], ['process', 'cards'], ['faq', 'accordion', 1], ['cta', 'band'], ['contact', 'cards'], ['footer', 'line']]
+      ref: 'Raycast', label: '블랙 · 빛줄기 글로우 + 커맨드 팔레트', cat: 'ai',
+      c: c(DARK, { bg: '#050505', bg2: '#0b0b0c', card: '#111114', fg: '#f5f5f7', mut: '#8e8e93' }), sig: '#ff5a4d', rad: 12, type: { f: 'sans', w1: 780, w2: 780, track: '-.045em' },
+      hero: 'glow', sp: 104, h2s: 'clamp(30px,4vw,52px)', grade: 'contrast(1.12) saturate(.82) brightness(.92)',
+      recipe: [['trust', 'logos', 0, 'sec-logos'], ['services', 'bento', 1], ['about', 'split'], ['works', 'grid', 1], ['process', 'cards'], ['faq', 'accordion', 1], ['cta', 'band'], ['contact', 'cards'], ['footer', 'cols']]
     },
     4: {
-      ref: 'Notion', label: '라이트 · 떠 있는 창', cat: 'ai',
-      c: c(LIGHT, { bg2: '#f7f7f5', card: '#fbfbfa', fg: '#191918', mut: '#6b6b66', line: '#e9e9e7' }), sig: '#2f80ed', rad: 10, type: { f: 'sans', w1: 700, w2: 700, track: '-.03em' },
+      ref: 'Notion', label: '라이트 · 떠 있는 앱 창 + 컬러 스테이지', cat: 'ai',
+      c: c(LIGHT, { bg2: '#f7f7f5', card: '#fbfbfa', fg: '#191918', mut: '#6b6b66', line: '#e9e9e7' }), sig: '#2f80ed', rad: 8, type: { f: 'sans', w1: 820, w2: 820, track: '-.035em' },
       hero: 'floatwin', sp: 104, grade: 'contrast(1.02) saturate(1.04)',
-      recipe: [['trust', 'inline'], ['about', 'side'], ['services', 'accordion', 1], ['works', 'masonry'], ['process', 'steps', 1], ['faq', 'twocol'], ['cta', 'inverse'], ['contact', 'columns'], ['footer', 'simple']]
+      recipe: [['trust', 'logos', 0, 'sec-logos'], ['about', 'statement'], ['services', 'showcase'], ['works', 'masonry'], ['process', 'steps', 1], ['faq', 'split'], ['cta', 'inverse'], ['contact', 'columns'], ['footer', 'cols']]
     },
     5: {
-      ref: '유닛하우스', label: '풀블리드 사진 · 신뢰 포인트', cat: 'build',
-      c: c(LIGHT, { bg2: '#f4f3ef', card: '#f4f3ef', fg: '#141a17', mut: '#5b6560', line: '#e3e1da' }), sig: '#1f6b4a', rad: 4, type: { f: 'sans', w1: 620, w2: 620, track: '-.03em' },
+      ref: '유닛하우스', label: '풀블리드 사진 · 하단 4열 신뢰 바 + 슬라이드', cat: 'build',
+      c: c(LIGHT, { bg2: '#f4f3ef', card: '#f4f3ef', fg: '#141a17', mut: '#5b6560', line: '#e3e1da' }), sig: '#1f6b4a', rad: 4, type: { f: 'sans', w1: 620, w2: 700, track: '-.03em' },
       hero: 'trust', sp: 104, grade: 'contrast(1.06) saturate(1.12)',
-      recipe: [['about', 'split'], ['services', 'rows', 1], ['works', 'grid'], ['process', 'steps', 1], ['faq', 'twocol'], ['cta', 'band'], ['contact', 'columns'], ['footer', 'simple']]
+      recipe: [['about', 'split'], ['services', 'rows', 1], ['trust', 'stats'], ['works', 'plates'], ['process', 'steps', 1], ['faq', 'twocol'], ['cta', 'band'], ['contact', 'columns'], ['footer', 'simple']]
     },
     6: {
-      ref: '웨이비룸', label: '풀스크린 감성 · 큰 워드마크', cat: 'build',
+      ref: '웨이비룸', label: '풀스크린 감성 · 좌하단 거대 워드마크', cat: 'build',
       c: c(LIGHT, { bg: '#f6f3ee', bg2: '#efeae1', card: '#ffffff', fg: '#221c15', mut: '#7a6f63', line: '#e2dbcf' }), sig: '#b4763a', rad: 4, type: { f: 'sans', h: 'serif', w1: 400, w2: 600, track: '-.02em' },
       hero: 'wordmark', sp: 100, grade: 'contrast(1.04) saturate(1.1) sepia(.12)',
-      recipe: [['band', 'words'], ['about', 'editorial', 1], ['services', 'rows'], ['works', 'film', 1], ['process', 'steps'], ['faq', 'accordion', 1], ['cta', 'type'], ['contact', 'rows'], ['footer', 'line']]
+      recipe: [['band', 'words'], ['about', 'editorial', 1], ['works', 'film', 1], ['services', 'rows'], ['process', 'steps'], ['faq', 'accordion', 1], ['cta', 'type'], ['contact', 'rows'], ['footer', 'line']]
     },
     7: {
-      ref: 'Olson Kundig', label: '시네마틱 사진 · 에디토리얼', cat: 'build',
+      ref: 'Olson Kundig', label: '시네마틱 사진 · 에디토리얼 캡션', cat: 'build',
       c: c(LIGHT, { bg: '#f5f4f0', bg2: '#ebe9e3', card: '#ffffff', fg: '#1a1a18', mut: '#6f6c65', line: '#d9d6cd' }), sig: '#222222', rad: 0, type: { f: 'sans', h: 'serif', w1: 400, w2: 400, track: '-.015em' },
       hero: 'cinema', sp: 108, grade: 'contrast(1.1) saturate(.86) sepia(.18)',
-      recipe: [['about', 'statement'], ['works', 'slides', 1], ['services', 'table'], ['trust', 'rows', 1], ['process', 'rail'], ['faq', 'accordion', 1], ['cta', 'band'], ['contact', 'rows'], ['footer', 'simple']]
+      recipe: [['about', 'statement'], ['works', 'slides', 1], ['services', 'table'], ['trust', 'rows', 1], ['process', 'rail'], ['faq', 'split'], ['cta', 'band'], ['contact', 'rows'], ['footer', 'cols']]
     },
     8: {
-      ref: 'DPR Construction', label: '현장 사진 · 세리프 헤드라인', cat: 'build',
+      ref: 'DPR Construction', label: '현장 사진 · 세리프 헤드라인 · 검색/메뉴 헤더', cat: 'build',
       c: c(LIGHT, { bg2: '#eef1f7', fg: '#0f1a2e', mut: '#52617a', line: '#dfe5ef' }), sig: '#1f3a93', rad: 2, type: { f: 'sans', h: 'serif', w1: 600, w2: 600, track: '-.02em' },
       hero: 'serif', sp: 104, grade: 'contrast(1.08) saturate(1.14)',
       recipe: [['trust', 'stats'], ['about', 'editorial', 1], ['services', 'cards'], ['works', 'grid', 1], ['process', 'steps'], ['faq', 'accordion', 1], ['cta', 'band'], ['contact', 'columns'], ['footer', 'mega']]
     },
     9: {
-      ref: '토스', label: '인물·풍경 사진 · 초대형 문장', cat: 'b2b',
-      c: c(LIGHT, { bg2: '#f4f6f9', fg: '#191f28', mut: '#6b7684', line: '#e5e8eb' }), sig: '#3182f6', rad: 16, type: { f: 'sans', w1: 820, w2: 820, track: '-.045em' },
+      ref: '토스', label: '라운드 사진 패널 · 단어 단위 초대형 문장', cat: 'b2b',
+      c: c(LIGHT, { bg2: '#f4f6f9', fg: '#191f28', mut: '#6b7684', line: '#e5e8eb' }), sig: '#3182f6', rad: 18, type: { f: 'sans', w1: 820, w2: 820, track: '-.045em' },
       hero: 'bigline', sp: 108, grade: 'contrast(1.02) saturate(1.08) brightness(1.02)',
       recipe: [['trust', 'stats'], ['about', 'statement', 1], ['services', 'cards'], ['works', 'plates', 1], ['process', 'steps'], ['faq', 'twocol', 1], ['cta', 'split'], ['contact', 'columns'], ['footer', 'simple']]
     },
     10: {
-      ref: '채널톡', label: '스카이블루 · 상담 화면', cat: 'b2b',
-      c: c(LIGHT, { bg2: '#f3f8ff', fg: '#16233a', mut: '#5a6b85', line: '#dde7f5' }), sig: '#2b8cff', rad: 14, type: { f: 'sans', w1: 800, w2: 800, track: '-.04em' },
+      ref: '채널톡', label: '스카이블루 · 상담 UI 목업 + 그라데이션 공지', cat: 'b2b',
+      c: c(LIGHT, { bg2: '#f3f8ff', fg: '#16233a', mut: '#5a6b85', line: '#dde7f5' }), sig: '#2b8cff', rad: 16, type: { f: 'sans', w1: 800, w2: 800, track: '-.04em' },
       hero: 'sky', sp: 100, grade: 'contrast(.98) saturate(1.02) brightness(1.05)',
-      recipe: [['trust', 'cards', 1], ['about', 'split'], ['services', 'tabs', 1], ['works', 'masonry'], ['process', 'cards', 1], ['faq', 'accordion'], ['cta', 'glow', 1], ['contact', 'cards'], ['footer', 'line']]
+      recipe: [['trust', 'inline'], ['about', 'split'], ['services', 'tabs', 1], ['works', 'masonry'], ['process', 'cards', 1], ['faq', 'accordion'], ['cta', 'glow', 1], ['contact', 'cards'], ['footer', 'cols']]
     },
     11: {
-      ref: '당근비즈니스', label: '화이트 · 원포인트 컬러 · 사례 카드', cat: 'b2b',
+      ref: '당근비즈니스', label: '화이트 · 오렌지 원포인트 · 사례 카드', cat: 'b2b',
       c: c(LIGHT, { bg2: '#fbfaf7', fg: '#1d1d1b', mut: '#6b6b66', line: '#ecebe6' }), sig: '#ff6f0f', rad: 12, type: { f: 'sans', w1: 800, w2: 800, track: '-.04em' },
       hero: 'cards', sp: 96, grade: 'contrast(1.02) saturate(1.1)',
       recipe: [['trust', 'inline'], ['about', 'split', 1], ['services', 'cards'], ['works', 'masonry', 1], ['process', 'rail'], ['faq', 'accordion', 1], ['cta', 'inverse'], ['contact', 'columns'], ['footer', 'simple']]
     },
     12: {
-      ref: '우아한형제들', label: '색면 배경 · 굵은 카피', cat: 'b2b',
+      ref: '우아한형제들', label: '색면 배경 · 굵은 카피 · 모노톤 사진', cat: 'b2b',
       c: c(LIGHT, { bg2: '#f4f6f5', fg: '#141414', mut: '#5f6663', line: '#e4e7e5' }), sig: '#2ac1bc', rad: 8, type: { f: 'sans', w1: 900, w2: 900, track: '-.05em' },
       hero: 'block', sp: 100, grade: 'contrast(1.04) saturate(1.1)',
       recipe: [['trust', 'ticker', 1], ['about', 'plate'], ['services', 'rows', 1], ['works', 'grid'], ['process', 'steps', 1], ['faq', 'twocol'], ['cta', 'band'], ['contact', 'columns'], ['footer', 'line']]
     },
     13: {
-      ref: 'Lusion', label: '라운드 프레임 · 떠다니는 오브제', cat: 'motion',
+      ref: 'Lusion', label: '라운드 다크 프레임 · 떠다니는 3D 오브제', cat: 'motion',
       c: c(LIGHT, { bg: '#f0f0ee', bg2: '#e7e7e4', fg: '#111214', mut: '#62656a', line: '#dcdcd8' }), sig: '#1f3bff', rad: 20, type: { f: 'sans', w1: 620, w2: 620, track: '-.03em' },
       hero: 'frame', sp: 100, grade: 'contrast(1.04) saturate(1.06)',
       recipe: [['trust', 'cards'], ['about', 'statement', 1], ['services', 'bento'], ['works', 'grid', 1], ['process', 'cards'], ['faq', 'accordion', 1], ['cta', 'inverse'], ['contact', 'rows'], ['footer', 'simple']]
     },
     14: {
-      ref: 'basement.studio', label: '블랙 · 와이어프레임 공간', cat: 'motion',
+      ref: 'basement.studio', label: '블랙 · 와이어프레임 공간 · HUMAN/MACHINE', cat: 'motion',
       c: { bg: '#000000', bg2: '#0a0a0a', card: '#0c0c0c', fg: '#f2f2f2', mut: '#8a8a8a', line: 'rgba(255,255,255,.13)' }, sig: '#ffffff', rad: 0, type: { f: 'mono', h: 'mono', w1: 700, w2: 700, track: '-.02em', up: 'uppercase' },
       hero: 'wire', sp: 100, grade: 'grayscale(1) contrast(1.28) brightness(.82)',
       recipe: [['about', 'side', 1], ['services', 'rows'], ['trust', 'rows', 1], ['works', 'grid'], ['process', 'rail', 1], ['faq', 'accordion'], ['cta', 'type', 1], ['contact', 'rows'], ['footer', 'line']]
     },
     15: {
-      ref: 'Studio Freight', label: '사진 콜라주 · 마우스 반응', cat: 'motion',
-      c: c(LIGHT, { bg2: '#f1f0ed', fg: '#111111', mut: '#666666', line: '#e3e2de' }), sig: '#111111', rad: 4, type: { f: 'sans', w1: 620, w2: 620, track: '-.03em' },
+      ref: 'Studio Freight', label: '썸네일 콜라주 · 마우스 반응', cat: 'motion',
+      c: c(LIGHT, { bg2: '#f1f0ed', fg: '#111111', mut: '#666666', line: '#e3e2de' }), sig: '#111111', rad: 2, type: { f: 'sans', w1: 620, w2: 620, track: '-.03em' },
       hero: 'collage', sp: 104, grade: 'contrast(1.05) saturate(1.06)',
       recipe: [['about', 'editorial'], ['services', 'rows', 1], ['works', 'collage'], ['process', 'steps', 1], ['faq', 'accordion'], ['cta', 'split', 1], ['contact', 'rows'], ['footer', 'mega']]
     },
     16: {
-      ref: 'Locomotive', label: '강렬한 색 · 움직이는 글자', cat: 'motion',
+      ref: 'Locomotive', label: '강렬한 레드 · 키네틱 타이포 · 듀오톤 인물', cat: 'motion',
       c: c(LIGHT, { bg: '#f5f4f0', bg2: '#ffffff', fg: '#111111', mut: '#636363', line: '#e0ded8' }), sig: '#ff2a12', rad: 0, type: { f: 'sans', h: 'serif', w1: 400, w2: 400, track: '-.03em' },
       hero: 'kinetic', sp: 100, grade: 'grayscale(1) contrast(1.34)',
       recipe: [['band', 'words', 1], ['about', 'plate'], ['services', 'table', 1], ['works', 'film'], ['process', 'bignum', 1], ['faq', 'accordion'], ['cta', 'type', 1], ['contact', 'columns'], ['footer', 'line']]
     },
     17: {
-      ref: 'Teenage Engineering', label: '메탈릭 그리드 · 플레이풀', cat: 'onepage',
-      c: { bg: '#e9e9e7', bg2: '#dededb', card: '#f4f4f2', fg: '#141414', mut: '#58585a', line: '#cfcfcb' }, sig: '#ff5a1f', rad: 12, type: { f: 'sans', w1: 700, w2: 700, track: '-.03em' },
+      ref: 'Teenage Engineering', label: '블랙 헤더 · 메탈릭 패널 · 4열 타일', cat: 'onepage',
+      c: { bg: '#e9e9e7', bg2: '#dededb', card: '#f4f4f2', fg: '#141414', mut: '#58585a', line: '#cfcfcb' }, sig: '#ff5a1f', rad: 4, type: { f: 'sans', w1: 700, w2: 800, track: '-.03em' },
       hero: 'tiles', sp: 96, grade: 'saturate(.86) contrast(1.02) brightness(1.04)',
-      recipe: [['about', 'editorial', 1], ['services', 'tiles'], ['works', 'grid', 1], ['process', 'cards'], ['faq', 'accordion', 1], ['cta', 'band'], ['contact', 'cards'], ['footer', 'line']]
+      recipe: [['about', 'editorial', 1], ['services', 'tiles'], ['works', 'grid', 1], ['process', 'specs'], ['faq', 'accordion', 1], ['cta', 'band'], ['contact', 'cards'], ['footer', 'cols']]
     },
     18: {
-      ref: 'Nothing', label: '매크로 클로즈업 · 클래식 세리프', cat: 'onepage',
+      ref: 'Nothing', label: '매크로 클로즈업 · 클래식 세리프 · 옐로 공지', cat: 'onepage',
       c: { bg: '#111111', bg2: '#0b0b0b', card: '#171717', fg: '#f3f1ec', mut: '#9b9791', line: 'rgba(255,255,255,.11)' }, sig: '#d5d5d5', rad: 2, type: { f: 'sans', h: 'serif', w1: 400, w2: 400, track: '-.02em' },
       hero: 'macro', sp: 112, grade: 'grayscale(.9) contrast(1.34) brightness(.84)',
-      recipe: [['trust', 'rows', 1], ['about', 'statement'], ['services', 'table', 1], ['works', 'stack'], ['process', 'rail', 1], ['faq', 'accordion'], ['cta', 'type', 1], ['contact', 'rows'], ['footer', 'simple']]
+      recipe: [['trust', 'rows', 1], ['about', 'statement'], ['services', 'table', 1], ['works', 'stack'], ['process', 'specs'], ['faq', 'accordion'], ['cta', 'type', 1], ['contact', 'rows'], ['footer', 'simple']]
     },
     19: {
-      ref: 'Playdate', label: '팝 컬러 · 스티커', cat: 'onepage',
+      ref: 'Playdate', label: '팝 컬러 포켓 게임기 · 스티커', cat: 'onepage',
       c: { bg: '#f2f2ef', bg2: '#e6e6e2', card: '#ffffff', fg: '#111111', mut: '#61615d', line: '#d9d9d4' }, sig: '#ffc800', rad: 22, type: { f: 'sans', w1: 860, w2: 860, track: '-.04em' },
       hero: 'pop', sp: 96, grade: 'contrast(1.06) saturate(1.2)',
       recipe: [['trust', 'inline'], ['about', 'split', 1], ['services', 'cards'], ['works', 'masonry', 1], ['process', 'cards'], ['faq', 'accordion', 1], ['cta', 'inverse'], ['contact', 'cards'], ['footer', 'line']]
     },
     20: {
-      ref: 'Polestar', label: '프리미엄 풀블리드 · 절제', cat: 'onepage',
+      ref: 'Polestar', label: '블랙 공지 · 화이트 헤더 · 프리미엄 풀블리드', cat: 'onepage',
       c: c(LIGHT, { bg2: '#f5f5f5', card: '#fafafa', fg: '#111111', mut: '#6b6b6b', line: '#e4e4e4' }), sig: '#111111', rad: 0, type: { f: 'sans', w1: 300, w2: 400, track: '-.01em' },
       hero: 'premium', sp: 112, grade: 'contrast(.96) saturate(.86) brightness(1.04)',
-      recipe: [['about', 'statement'], ['services', 'rows', 1], ['works', 'plates'], ['process', 'steps', 1], ['faq', 'accordion'], ['cta', 'type', 1], ['contact', 'rows'], ['footer', 'line']]
+      recipe: [['about', 'statement'], ['services', 'rows', 1], ['works', 'plates'], ['process', 'specs'], ['faq', 'split'], ['cta', 'type', 1], ['contact', 'rows'], ['footer', 'line']]
     },
     21: {
-      ref: 'Bruno Simon', label: '보랏빛 등각 그리드 · 네온 링', cat: 'typo',
+      ref: 'Bruno Simon', label: '보랏빛 등각 그리드 · 네온 링 3D 씬', cat: 'typo',
       c: { bg: '#120a2a', bg2: '#180e36', card: '#1c1240', fg: '#f4f0ff', mut: '#b5a8dd', line: 'rgba(180,140,255,.2)' }, sig: '#b46bff', rad: 14, type: { f: 'sans', w1: 800, w2: 800, track: '-.035em' },
       hero: 'neon', sp: 104, grade: 'contrast(1.1) saturate(1.15)',
       recipe: [['trust', 'cards', 1], ['about', 'side'], ['services', 'bento', 1], ['works', 'grid'], ['process', 'cards', 1], ['faq', 'accordion'], ['cta', 'glow', 1], ['contact', 'columns'], ['footer', 'line']]
     },
     22: {
-      ref: 'Pentagram', label: '초대형 잘린 타이포 · 괄호 문장', cat: 'typo',
-      c: c(LIGHT, { bg2: '#f2f2f2', fg: '#111111', mut: '#5a5a5a', line: '#e2e2e2' }), sig: '#1d27ff', rad: 0, type: { f: 'sans', w1: 800, w2: 800, track: '-.04em' },
+      ref: 'Pentagram', label: '초대형 잘린 타이포 · 괄호 문장 드롭다운', cat: 'typo',
+      c: c(LIGHT, { bg2: '#f2f2f2', fg: '#111111', mut: '#5a5a5a', line: '#e2e2e2' }), sig: '#0b1fd6', rad: 0, type: { f: 'sans', w1: 800, w2: 800, track: '-.04em' },
       hero: 'cut', sp: 104, grade: 'contrast(1.08) saturate(1.06)',
-      recipe: [['band', 'words', 1], ['about', 'editorial'], ['services', 'rows', 1], ['works', 'plates'], ['process', 'bignum', 1], ['faq', 'numbered'], ['cta', 'type', 1], ['contact', 'columns'], ['footer', 'mega']]
+      recipe: [['band', 'words', 1], ['works', 'archive'], ['about', 'editorial'], ['services', 'rows', 1], ['process', 'bignum', 1], ['faq', 'numbered'], ['cta', 'type', 1], ['contact', 'columns'], ['footer', 'cols']]
     },
     23: {
-      ref: 'Poolsuite', label: '레트로 데스크톱 · 창 UI', cat: 'typo',
-      c: { bg: '#fbe9ec', bg2: '#f7dde3', card: '#ffffff', fg: '#3b1f28', mut: '#8a6470', line: '#f0cfd6' }, sig: '#ff7aa2', rad: 8, type: { f: 'sans', w1: 800, w2: 800, track: '-.03em' },
+      ref: 'Poolsuite', label: '레트로 데스크톱 · Mac OS 창 + 독', cat: 'typo',
+      c: { bg: '#fbe9ec', bg2: '#f7dde3', card: '#ffffff', fg: '#3b1f28', mut: '#8a6470', line: '#f0cfd6' }, sig: '#ff7aa2', rad: 4, type: { f: 'sans', w1: 800, w2: 800, track: '-.03em' },
       hero: 'retro', sp: 96, grade: 'sepia(.28) saturate(1.1) contrast(.98) brightness(1.03)',
       recipe: [['trust', 'ticker', 1], ['about', 'split'], ['services', 'cards', 1], ['works', 'masonry'], ['process', 'cards', 1], ['faq', 'accordion'], ['cta', 'inverse', 1], ['contact', 'cards'], ['footer', 'simple']]
     },
     24: {
-      ref: 'Obys Agency', label: '스위스 그리드 · 거대 워드마크', cat: 'typo',
+      ref: 'Obys Agency', label: '스위스 그리드 · 거대 워드마크 · 아카이브 리스트', cat: 'typo',
       c: c(LIGHT, { bg2: '#efefef', fg: '#111111', mut: '#585858', line: '#dedede' }), sig: '#111111', rad: 0, type: { f: 'sans', w1: 600, w2: 600, track: '-.05em' },
       hero: 'swiss', sp: 104, grade: 'grayscale(1) contrast(1.14)',
-      recipe: [['band', 'words', 1], ['about', 'editorial'], ['services', 'table', 1], ['works', 'grid'], ['process', 'bignum', 1], ['faq', 'numbered'], ['cta', 'type', 1], ['contact', 'columns'], ['footer', 'mega']]
+      recipe: [['works', 'archive'], ['about', 'editorial'], ['services', 'table', 1], ['process', 'bignum', 1], ['faq', 'numbered'], ['cta', 'type', 1], ['contact', 'columns'], ['footer', 'mega']]
     }
   };
 

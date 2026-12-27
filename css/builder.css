@@ -78,6 +78,15 @@ a { color: inherit; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
 
 /* ---------- media tab ---------- */
+.packs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.pack { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel2); text-align: left; transition: border-color .18s, transform .18s; }
+.pack:hover { border-color: var(--line2); transform: translateY(-1px); }
+.pack.on { border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac); }
+.pack .pk-im { aspect-ratio: 16 / 9; background: #000 center/cover no-repeat; display: block; position: relative; }
+.pack .pk-im b { position: absolute; left: 6px; top: 6px; font-size: 9.5px; font-weight: 800; letter-spacing: .04em; background: rgba(0,0,0,.62); color: #fff; padding: 2px 6px; border-radius: 99px; }
+.pack .pk-m { padding: 7px 9px 8px; }
+.pack .pk-m b { display: block; font-size: 12px; }
+.pack .pk-m small { display: block; font-size: 10.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 .drop { border: 1.5px dashed var(--line2); border-radius: 10px; padding: 14px 10px; text-align: center; font-size: 12px; color: var(--mut); cursor: pointer; transition: border-color .15s, background .15s; display: block; }
 .drop:hover { border-color: var(--ac); color: var(--tx); background: rgba(255, 122, 26, .04); }
 .media-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }

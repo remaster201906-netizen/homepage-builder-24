@@ -7,6 +7,33 @@
   'use strict';
   var S = window.SITEGEN;
   var PRE = Array.isArray(window.PRESETS) ? window.PRESETS : [];
+  var PACKS = Array.isArray(window.IMAGE_PACKS) ? window.IMAGE_PACKS : [];
+  var PACK_SRC = {};
+  PACKS.forEach(function (pk) { PACK_SRC[pk.hero] = 1; pk.gallery.forEach(function (g) { PACK_SRC[g.path] = 1; }); });
+  var PACK_KEYWORDS = {
+    construction: ['건설', '건축', '토목', '배관', '굴착', '삭기', '조경', '보강토', '옹벽', '공용부', '아파트', '현장', '보수', '시공', '도급', '해체'],
+    cafe: ['카페', '로스터리', '원두', '커피', '라떼', '에스프레소', '핸드드립', '베이커리', '디저트', '브런치', '음료', 'F&B'],
+    saas: ['saas', '소프트웨어', '솔루션', '자동화', '워크플로', '대시보드', 'api', '구독', '플랫폼', '데이터', '클라우드', '노코드'],
+    interior: ['인테리어', '리모델링', '주방', '욕실', '주거', '도배', '목공', '수납', '도장', '가구', '공간'],
+    clinic: ['치과', '병원', '의원', '진료', '클리닉', '환자', '치료', '검진', '상담실', '임플란트', '교정', '의료']
+  };
+  function packOf(id) { for (var i = 0; i < PACKS.length; i++) if (PACKS[i].id === id) return PACKS[i]; return null; }
+  function isPackSrc(s) { return !!PACK_SRC[s]; }
+  function profileText(p) {
+    var m = p.meta || {}, b = p.brand || {};
+    return [m.name, m.primary_category, m.business_type && m.business_type.join(' '), b.headline, b.subheadline, b.summary,
+      (p.services || []).map(function (s) { return (s.title || '') + ' ' + (s.short_desc || ''); }).join(' '),
+      (p.regions || []).join(' ')].join(' ').toLowerCase();
+  }
+  function detectPack(p) {
+    var txt = profileText(p || {}), best = '', score = 0;
+    PACKS.forEach(function (pk) {
+      var kws = PACK_KEYWORDS[pk.id] || [], sc = 0;
+      kws.forEach(function (k) { if (txt.indexOf(String(k).toLowerCase()) >= 0) sc++; });
+      if (sc > score) { score = sc; best = pk.id; }
+    });
+    return score >= 1 ? best : '';
+  }
   var $ = function (id) { return document.getElementById(id); };
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   var esc = S.esc;
@@ -16,6 +43,8 @@
     presetId: PRE[0] ? PRE[0].id : '',
     profile: PRE[0] ? clone(PRE[0].profile) : {},
     style: PRE[0] ? (PRE[0].suggest || 1) : 1,
+    packId: '',
+    autoPack: true,
     brandAccent: false,
     grading: true,
     device: 'pc',
@@ -238,9 +267,51 @@
   function loadPreset(id, withStyle) {
     var p = PRE.filter(function (x) { return x.id === id; })[0]; if (!p) return;
     state.presetId = p.id; state.profile = clone(p.profile);
+    state.packId = p.pack || ensure(state.profile).assets.image_pack || detectPack(state.profile);
     if (withStyle && p.suggest) state.style = p.suggest;
-    renderPresets(); syncForm(); renderMedia(); renderStyleCards(); renderBar(); renderPreview(true); syncJSON(true);
+    renderPresets(); syncForm(); renderMedia(); renderPacks(); renderStyleCards(); renderBar(); renderPreview(true); syncJSON(true);
     toast(p.label + ' 프리셋을 채웠습니다');
+  }
+
+  /* ---------------------------------------------------------------- image packs */
+  function imagesAreDefault() {
+    var a = ensure(state.profile).assets || {};
+    var hero = a.hero_image_path || '', gal = a.gallery || [];
+    if (hero && !isPackSrc(hero)) return false;
+    for (var i = 0; i < gal.length; i++) { var src = typeof gal[i] === 'string' ? gal[i] : gal[i].path; if (src && !isPackSrc(src)) return false; }
+    return true;
+  }
+  function applyPack(id, opts) {
+    opts = opts || {};
+    var pk = packOf(id); if (!pk) return;
+    var a = ensure(state.profile).assets;
+    if (!opts.silent && !imagesAreDefault()) {
+      if (!confirm('현재 사진을 「' + pk.label + '」 기본 이미지 팩으로 바꿀까요?\n직접 올린 사진은 사라집니다. (갤러리도 함께 바뀝니다)')) return;
+    }
+    a.hero_image_path = pk.hero;
+    a.gallery = pk.gallery.map(function (g) { return { path: g.path, caption: g.caption, region: '', is_ai_reference: true }; });
+    a.image_pack = pk.id;
+    state.packId = pk.id;
+    renderMedia(); renderPacks(); renderPreview(true); syncJSON(true);
+    if (!opts.silent) toast('「' + pk.label + '」 기본 이미지 팩을 적용했습니다');
+  }
+  function renderPacks() {
+    var a = ensure(state.profile).assets || {};
+    var cur = state.packId || a.image_pack || '';
+    var hasSome = !!(a.hero_image_path || (a.gallery && a.gallery.length));
+    if (!packOf(cur)) cur = (hasSome && imagesAreDefault()) ? (detectPack(state.profile) || '') : '';
+    state.packId = cur;
+    $('packs').innerHTML = PACKS.map(function (pk) {
+      return '<button type="button" class="pack' + (cur === pk.id ? ' on' : '') + '" data-pack="' + esc(pk.id) + '"><span class="pk-im" style="background-image:url(\'' + pk.hero + '\')"><b>' + (cur === pk.id ? '적용 중' : pk.label.split('·')[0].trim()) + '</b></span><span class="pk-m"><b>' + esc(pk.label) + '</b><small>' + esc(pk.hint || '') + '</small></span></button>';
+    }).join('');
+    var pk = packOf(cur);
+    $('packNow').textContent = pk ? '— ' + pk.label : (imagesAreDefault() ? '— 자동' : '— 직접 올린 사진');
+  }
+  function maybeAutoPack() {
+    if (!state.autoPack) return;
+    if (!imagesAreDefault()) return;
+    var det = detectPack(state.profile);
+    if (det && det !== state.packId) applyPack(det, { silent: true });
   }
 
   /* ---------------------------------------------------------------- media */
@@ -292,6 +363,7 @@
     var a = ensure(state.profile).assets;
     var arr = [].slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); });
     if (!arr.length) { toast('이미지 파일을 올려 주세요'); return; }
+    a.image_pack = ''; state.packId = '';
     toast('사진 정리 중… (위치정보 제거·리사이즈)');
     var chain = Promise.resolve();
     arr.forEach(function (f) {
@@ -302,7 +374,7 @@
         }).catch(function () { });
       });
     });
-    chain.then(function () { renderMedia(); renderPreview(true); toast(arr.length + '장 추가 (위치정보 제거됨)'); });
+    chain.then(function () { renderMedia(); renderPacks(); renderPreview(true); toast(arr.length + '장 추가 (위치정보 제거됨)'); });
   }
 
   /* ---------------------------------------------------------------- JSON tab */
@@ -342,8 +414,9 @@
     }).filter(function (g) { return g && g.path; });
     state.profile = np;
     state.presetId = '';
+    state.packId = np.assets.image_pack || '';
     jsonMsg('적용 완료 — 폼과 미리보기에 반영했습니다.', 'ok');
-    renderPresets(); syncForm(); renderMedia(); renderBar(); renderPreview(true); syncJSON(true);
+    renderPresets(); syncForm(); renderMedia(); renderPacks(); renderBar(); renderPreview(true); syncJSON(true);
   }
 
   /* ---------------------------------------------------------------- bar / preview */
@@ -366,14 +439,14 @@
   }
   function save() {
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify({ presetId: state.presetId, profile: state.profile, style: state.style, brandAccent: state.brandAccent, grading: state.grading }));
+      localStorage.setItem(LS_KEY, JSON.stringify({ presetId: state.presetId, profile: state.profile, style: state.style, packId: state.packId, autoPack: state.autoPack, brandAccent: state.brandAccent, grading: state.grading }));
     } catch (e) {
       try {
         var slim = clone(state.profile); slim.assets = slim.assets || {};
         if (isData(slim.assets.hero_image_path)) slim.assets.hero_image_path = '';
         if (isData(slim.assets.logo_path)) slim.assets.logo_path = '';
         slim.assets.gallery = [];
-        localStorage.setItem(LS_KEY, JSON.stringify({ presetId: state.presetId, profile: slim, style: state.style, brandAccent: state.brandAccent, grading: state.grading }));
+        localStorage.setItem(LS_KEY, JSON.stringify({ presetId: state.presetId, profile: slim, style: state.style, packId: state.packId, autoPack: state.autoPack, brandAccent: state.brandAccent, grading: state.grading }));
       } catch (_) { }
     }
   }
@@ -383,6 +456,7 @@
       var s = JSON.parse(raw);
       if (s && s.profile && s.profile.meta) {
         state.profile = ensure(s.profile); state.style = s.style || 1; state.brandAccent = !!s.brandAccent; state.grading = s.grading !== false; state.presetId = s.presetId || '';
+        state.autoPack = s.autoPack !== false; state.packId = s.packId || (s.profile.assets && s.profile.assets.image_pack) || '';
       }
     } catch (e) { }
   }
@@ -435,14 +509,21 @@
     $('form').addEventListener('input', function (e) {
       var el = e.target.closest('[data-fk]'); if (!el) return;
       applyFlat(el.getAttribute('data-fk'), el.value);
+      maybeAutoPack();
       renderPreview(false); syncJSON(false);
     });
+    // image packs
+    $('packs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pack]'); if (!b) return;
+      applyPack(b.getAttribute('data-pack'));
+    });
+    $('autoPack').addEventListener('change', function (e) { state.autoPack = e.target.checked; save(); if (state.autoPack) maybeAutoPack(); });
     // clear all
     $('clearAll').addEventListener('click', function () {
       if (!confirm('회사 정보(글)를 모두 비울까요? 사진은 [사진·색] 탭에 남습니다.')) return;
       var keepAssets = ensure(state.profile).assets;
       state.profile = ensure({ meta: {}, brand: { cta_primary: { label: '', action_type: 'tel', value: '' } }, contact: {}, regions: [], services: [], trust_points: [], faq: [], process: [], channels: {}, assets: keepAssets, theme_preference: { selected_template: 'solid-build', accent_color: '#2563eb' } });
-      state.presetId = ''; syncForm(); renderPresets(); renderPreview(true); syncJSON(true); toast('회사 정보를 비웠습니다 — 빈 항목은 자동으로 숨겨집니다');
+      state.presetId = ''; syncForm(); renderPresets(); renderPacks(); renderPreview(true); syncJSON(true); toast('회사 정보를 비웠습니다 — 빈 항목은 자동으로 숨겨집니다');
     });
     // media: logo
     $('logoFile').addEventListener('change', function (e) {
@@ -454,12 +535,12 @@
     // hero
     $('heroFile').addEventListener('change', function (e) {
       var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
-      fileToDataURL(f, false).then(function (url) { ensure(state.profile).assets.hero_image_path = url; renderMedia(); renderPreview(true); toast('대표 사진 적용'); });
+      fileToDataURL(f, false).then(function (url) { ensure(state.profile).assets.hero_image_path = url; ensure(state.profile).assets.image_pack = ''; state.packId = ''; renderMedia(); renderPacks(); renderPreview(true); toast('대표 사진 적용'); });
     });
-    $('heroDel').addEventListener('click', function () { ensure(state.profile).assets.hero_image_path = ''; renderMedia(); renderPreview(true); });
+    $('heroDel').addEventListener('click', function () { var a = ensure(state.profile).assets; a.hero_image_path = ''; a.image_pack = ''; state.packId = ''; renderMedia(); renderPacks(); renderPreview(true); });
     // gallery
     $('galFile').addEventListener('change', function (e) { addGalleryFiles(e.target.files); e.target.value = ''; });
-    $('galClear').addEventListener('click', function () { if (!confirm('갤러리 사진을 모두 비울까요?')) return; ensure(state.profile).assets.gallery = []; renderMedia(); renderPreview(true); });
+    $('galClear').addEventListener('click', function () { if (!confirm('갤러리 사진을 모두 비울까요?')) return; ensure(state.profile).assets.gallery = []; ensure(state.profile).assets.image_pack = ''; state.packId = ''; renderMedia(); renderPacks(); renderPreview(true); });
     $('galFromHero').addEventListener('click', function () {
       var a = ensure(state.profile).assets; if (!a.hero_image_path) { toast('대표 사진이 없어요'); return; }
       a.gallery.push({ path: a.hero_image_path, caption: '대표 사진', region: '', is_ai_reference: false }); renderMedia(); renderPreview(true);
@@ -470,8 +551,8 @@
       if (act === 'del') g.splice(i, 1);
       else if (act === 'left' && i > 0) { var t = g[i - 1]; g[i - 1] = g[i]; g[i] = t; }
       else if (act === 'right' && i < g.length - 1) { var t2 = g[i + 1]; g[i + 1] = g[i]; g[i] = t2; }
-      else if (act === 'hero') { a.hero_image_path = typeof g[i] === 'string' ? g[i] : g[i].path; }
-      renderMedia(); renderPreview(true);
+      else if (act === 'hero') { a.hero_image_path = typeof g[i] === 'string' ? g[i] : g[i].path; a.image_pack = ''; state.packId = ''; }
+      renderMedia(); renderPacks(); renderPreview(true);
     });
     $('thumbs').addEventListener('input', function (e) {
       var el = e.target.closest('[data-gcap]'); if (!el) return;
@@ -537,9 +618,11 @@
     try {
       var q = new URLSearchParams(location.search);
       if (q.get('s')) state.style = Math.max(1, Math.min(24, +q.get('s') || 1));
-      if (q.get('preset')) { var p = PRE.filter(function (x) { return x.id === q.get('preset'); })[0]; if (p) { state.presetId = p.id; state.profile = clone(p.profile); if (!q.get('s')) state.style = p.suggest || state.style; } }
+      if (q.get('preset')) { var p = PRE.filter(function (x) { return x.id === q.get('preset'); })[0]; if (p) { state.presetId = p.id; state.profile = clone(p.profile); state.packId = p.pack || ''; if (!q.get('s')) state.style = p.suggest || state.style; } }
     } catch (e) { }
-    renderCats(); renderPresets(); renderForm(); renderStyleCards(); renderMedia(); renderBar();
+    if (!state.packId) state.packId = ensure(state.profile).assets.image_pack || detectPack(state.profile) || '';
+    $('autoPack').checked = state.autoPack;
+    renderCats(); renderPresets(); renderForm(); renderStyleCards(); renderMedia(); renderPacks(); renderBar();
     bind();
     renderPreview(true); syncJSON(true);
   }

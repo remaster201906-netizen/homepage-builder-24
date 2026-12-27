@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>홈페이지 빌더 — 레퍼런스 24종</title>
+<link rel="stylesheet" href="css/builder.css">
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <div class="ph-head">
+      <h1>홈페이지 빌더 <span class="beta">UPGRADED</span></h1>
+      <p>레퍼런스 24종의 실제 섹션 구조·타이포·카드 밀도·모션으로 회사 정보를 자동 렌더링합니다. 업종과 무관하게 데이터만 바꿔 끼우면 됩니다.</p>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-tab-btn="styles" class="on">① 스타일</button>
+      <button type="button" data-tab-btn="company">② 회사 정보</button>
+      <button type="button" data-tab-btn="media">③ 사진·색</button>
+      <button type="button" data-tab-btn="json">④ JSON</button>
+    </nav>
+    <div class="pbody">
+      <section class="tabpane on" id="tab-styles">
+        <div class="cats" id="cats"></div>
+        <div class="refgrid" id="refgrid"></div>
+        <div class="selinfo" id="selInfo"></div>
+      </section>
+
+      <section class="tabpane" id="tab-company">
+        <div class="sec-h">업종 프리셋 (한 번에 바꿔 끼우기)</div>
+        <div class="presets" id="presets"></div>
+        <div id="form"></div>
+        <div class="btnrow">
+          <button type="button" class="mini warn" id="clearAll">회사 정보 모두 비우기</button>
+        </div>
+      </section>
+
+      <section class="tabpane" id="tab-media">
+        <div class="sec-h">로고</div>
+        <div class="media-row">
+          <div class="prev logo" id="logoPrev"></div>
+          <div class="grow"><b id="logoName">로고 없음 — 이니셜 마크 자동 생성</b><small>이미지 파일을 끌어다 놓아도 됩니다.</small></div>
+        </div>
+        <label class="drop" for="logoFile" id="logoDrop">로고 이미지 올리기 (PNG·SVG·JPG)</label>
+        <input type="file" id="logoFile" accept="image/*" hidden>
+        <label class="toggle" style="margin-top:8px"><input type="checkbox" id="logoOnly"><span><b>로고 안에 회사 이름이 들어 있음 (이름 글자 숨김)</b></span></label>
+        <div class="btnrow"><button type="button" class="mini warn" id="logoDel">로고 빼기</button></div>
+
+        <div class="sec-h">대표(히어로) 사진</div>
+        <div class="media-row">
+          <div class="prev" id="heroPrev"></div>
+          <div class="grow"><b id="heroName">대표 사진 없음 — 타이포 폴백</b><small>사진이 없어도 모든 스타일의 히어로가 깨지지 않습니다.</small></div>
+        </div>
+        <label class="drop" for="heroFile" id="heroDrop">대표 사진 올리기 · 바꾸기</label>
+        <input type="file" id="heroFile" accept="image/*" hidden>
+        <div class="btnrow"><button type="button" class="mini warn" id="heroDel">대표 사진 빼기</button></div>
+
+        <div class="sec-h">갤러리 · 작업 사진 <span id="galCount" style="color:var(--ac)"></span></div>
+        <label class="drop" for="galFile" id="galDrop">사진 여러 장 한 번에 올리기 (드래그&amp;드롭)</label>
+        <input type="file" id="galFile" accept="image/*" multiple hidden>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="btnrow"><button type="button" class="mini warn" id="galClear">갤러리 모두 비우기</button><button type="button" class="mini" id="galFromHero">대표 사진을 갤러리에 추가</button></div>
+
+        <div class="sec-h">브랜드 색 · 사진 톤</div>
+        <div class="field">
+          <label>브랜드 포인트 색 (company JSON의 theme_preference.accent_color)</label>
+          <div class="colorline"><input type="color" id="accentColor"><input type="text" id="accentHex" maxlength="7" placeholder="#24559a"></div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="brandOn"><span><b>레퍼런스 고유 포인트 색 대신 우리 브랜드 색 사용</b><small>끄면 Linear의 인디고·Stripe의 퍼플처럼 레퍼런스 원래 색이 살아납니다 (기본: 끔).</small></span></label>
+        <label class="toggle"><input type="checkbox" id="gradeOn" checked><span><b>사진을 레퍼런스 사진 톤으로 보정</b><small>흑백·필름·대비 등 스타일별 색보정 (사진 내용은 그대로).</small></span></label>
+      </section>
+
+      <section class="tabpane" id="tab-json">
+        <div class="sec-h">회사 정보 JSON (company.schema.json 호환)</div>
+        <textarea id="jsonBox" spellcheck="false"></textarea>
+        <div class="json-msg" id="jsonMsg">직접 고친 뒤 [JSON 적용]을 누르면 폼·미리보기에 바로 반영됩니다.</div>
+        <div class="btnrow">
+          <button type="button" class="mini ac" id="jsonApply">JSON 적용</button>
+          <button type="button" class="mini" id="jsonSync">지금 상태로 다시 채우기</button>
+          <button type="button" class="mini" id="jsonCopy">복사</button>
+          <button type="button" class="mini" id="jsonSave">파일로 저장</button>
+          <label class="mini" for="jsonFile">파일 불러오기</label>
+          <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+        </div>
+        <p class="hint">• 사진 데이터는 JSON에서 <code>"__PHOTO__"</code>로 표시됩니다 — 그대로 두고 적용하면 기존 사진이 유지됩니다.<br>• FAQ·신뢰 수치·진행 과정·사진이 비어 있으면 해당 섹션만 자동으로 빠지고, 그리드 열 수·레이아웃도 자동으로 조정됩니다.</p>
+      </section>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="bar">
+      <div class="title"><b id="barTitle">—</b><small id="barSub"></small></div>
+      <div class="bar-r">
+        <div class="seg" id="devSeg">
+          <button type="button" data-dev="pc" class="on">PC</button>
+          <button type="button" data-dev="tab">태블릿</button>
+          <button type="button" data-dev="mob">모바일</button>
+        </div>
+        <button type="button" class="btn2" id="openNew">새 창 ↗</button>
+        <button type="button" class="btn2 ac" id="dl">⬇ HTML 받기</button>
+      </div>
+    </div>
+    <div id="stage" data-dev="pc">
+      <div id="pvWrap"><iframe id="pv" title="미리보기" sandbox="allow-scripts allow-popups"></iframe></div>
+    </div>
+  </main>
+
+  <div id="toast"></div>
+</div>
+
+<script src="js/presets.js"></script>
+<script src="js/engine-core.js"></script>
+<script src="js/engine-heroes.js"></script>
+<script src="js/engine-styles.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
